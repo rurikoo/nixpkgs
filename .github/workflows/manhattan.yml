@@ -30,6 +30,9 @@ jobs:
         with:
           app-id: ${{ secrets.MANHATTAN_APP_ID }}
           private-key: ${{ secrets.MANHATTAN_APP_PRIVATE_KEY }}
+          repositories: |
+            ${{ github.event.repository.name }}
+            manhattan
 
       - name: Checkout repository
         uses: actions/checkout@v4
