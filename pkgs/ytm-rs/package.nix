@@ -61,11 +61,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "aeri";
-  version = "0.5.1";
+  version = "0.5.2";
 
   src = fetchurl {
     url = "https://github.com/grapedjuice/aeri/releases/download/v${finalAttrs.version}/aeri_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-L1gkAkadDm2E2A2crHdjF0dkXkVaLpqw6VA9glzw3Yo=";
+    hash = "sha256-Y5KcQwLUJMWH+WrNatsG2SX9I/IOJecx4LGTLpcZkTs=";
   };
 
   nativeBuildInputs = [
