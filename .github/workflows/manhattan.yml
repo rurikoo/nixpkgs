@@ -53,9 +53,43 @@ jobs:
       #     name: your-cache-name
       #     authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
 
+      - name: Free runner disk space
+        run: |
+          set -euo pipefail
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/ghc \
+            /opt/hostedtoolcache/CodeQL
+
       - name: Run manhattan
-        uses: rurikoo/manhattan@main
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          free-disk-space: "true"
-          push: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          INPUT_PUSH: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+
+          asset="manhattan-x86_64-linux.tar.gz"
+          bin_dir="${RUNNER_TEMP:-/tmp}/manhattan-bin"
+          mkdir -p "${bin_dir}"
+
+          gh release download \
+            --repo rurikoo/manhattan \
+            --dir "${bin_dir}" \
+            --pattern "${asset}" \
+            --pattern "SHA256SUMS" \
+            --clobber
+
+          (
+            cd "${bin_dir}"
+            grep "  ${asset}$" SHA256SUMS | sha256sum -c -
+            tar -xzf "${asset}"
+          )
+
+          args=(run --repo .)
+          if [[ "${INPUT_PUSH}" == "true" ]]; then
+            args+=(--push)
+          fi
+
+          exec "${bin_dir}/manhattan" "${args[@]}"
