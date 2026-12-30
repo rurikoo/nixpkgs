@@ -87,7 +87,12 @@ jobs:
             tar -xzf "${asset}"
           )
 
-          args=(run --repo .)
+          args=(
+            run
+            --repo .
+            --git-author-name "rkupdater[bot]"
+            --git-author-email "375624213+rkupdater[bot]@users.noreply.github.com"
+          )
           if [[ "${INPUT_PUSH}" == "true" ]]; then
             args+=(--push)
           fi
