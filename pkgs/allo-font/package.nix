@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "allo-font";
-  version = "1.0.3";
+  version = "1.2.5";
 
   src = fetchurl {
     url = "https://github.com/joshpuckett/allo/releases/download/v${finalAttrs.version}/Allo-${finalAttrs.version}.zip";
-    hash = "sha256-+JFa6z/+L0GrktBE2TK/L0jmjBuFO0bEKAUDjVdr364=";
+    hash = "sha256-MBw7t1ixPVxPEDGo9BZC0s0xMuwQVA9t9ozICvpetaU=";
   };
 
   nativeBuildInputs = [ unzip ];
