@@ -75,7 +75,7 @@ jobs:
           mkdir -p "${bin_dir}"
 
           gh release download \
-            --repo rurikoo/manhattan \
+            --repo tachy0nnn/manhattan \
             --dir "${bin_dir}" \
             --pattern "${asset}" \
             --pattern "SHA256SUMS" \
