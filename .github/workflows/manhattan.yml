@@ -26,7 +26,7 @@ jobs:
     steps:
       - name: Create GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.MANHATTAN_APP_ID }}
           private-key: ${{ secrets.MANHATTAN_APP_PRIVATE_KEY }}
@@ -35,7 +35,7 @@ jobs:
             manhattan
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0
@@ -43,24 +43,12 @@ jobs:
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
 
-      - name: Enable Magic Nix Cache
-        uses: DeterminateSystems/magic-nix-cache-action@main
-
       # Optional: push verified package builds to Cachix.
       # - name: Configure Cachix
       #   uses: cachix/cachix-action@v15
       #   with:
       #     name: your-cache-name
       #     authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-
-      - name: Free runner disk space
-        run: |
-          set -euo pipefail
-          sudo rm -rf \
-            /usr/share/dotnet \
-            /usr/local/lib/android \
-            /opt/ghc \
-            /opt/hostedtoolcache/CodeQL
 
       - name: Run manhattan
         env:
@@ -90,6 +78,7 @@ jobs:
           args=(
             run
             --repo .
+            --concurrency 4
             --git-author-name "rkupdater[bot]"
             --git-author-email "375624213+rkupdater[bot]@users.noreply.github.com"
           )
