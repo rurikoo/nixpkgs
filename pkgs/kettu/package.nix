@@ -100,12 +100,12 @@ stdenv.mkDerivation (
   in
   {
     pname = "kettu";
-    version = "0.2.4";
+    version = "0.2.5";
 
     src = fetchurl {
       name = "kettu-${finalAttrs.version}-x86_64.AppImage";
       url = "https://github.com/KettuAI/Kettu/releases/download/v${finalAttrs.version}/Kettu-x86_64.AppImage";
-      hash = "sha256-8xBoueHkHINGDWBjsTkejrXDqF9uW9ENw+TR1FrWH1A=";
+      hash = "sha256-SbiwRrKvpbYOiHQIFNeu30hJ46s9crntTaPumNNnQb8=";
     };
 
     nativeBuildInputs = [
